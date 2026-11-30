@@ -1646,9 +1646,12 @@ class TouchScreen:
                 touch = self.manager.add_touch(event.finger_id, point)
                 print(f"finger down: add touch {touch.get_center()}")
                 self.check_if_touch_on_image(touch, px_screen)
+                # QUICKFIX: If the FINGERUP event does not exists, the event will never get purged by remove_touch 
+                self.manager.remove_touch(event.finger_id)
 
             if event.type == pygame.FINGERUP:
-                self.manager.remove_touch(event.finger_id)
+                # QUICKFIX: removed as there is no guarantee that the FINGERUP is called.
+                #self.manager.remove_touch(event.finger_id)
                 self.send(f"finger up: {event.finger_id}")
 
     # Main loop
